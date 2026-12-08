@@ -27,4 +27,4 @@ jobs:
           IMAGE=ghcr.io/${{ github.repository }}/api-pedidos:${IMAGE_TAG}
           docker pull "$IMAGE"
           docker run --rm "$IMAGE" \
-            node -e "console.log('12 + 43 =', require('@fabiobartoli/calculadora')(12,43))"
+            node -e "console.log('12 + 43 =', require('@wesleymlopes/calculadora')(12,43))"
