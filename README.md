@@ -1,0 +1,1 @@
+# linuxtips-app-de-vendas
