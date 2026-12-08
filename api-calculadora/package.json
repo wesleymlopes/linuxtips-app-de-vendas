@@ -1,0 +1,9 @@
+{
+  "name": "@wesleymlopes/calculadora",
+  "version": "1.0.1",
+  "main": "src/soma.js",
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

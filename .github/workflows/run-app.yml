@@ -21,13 +21,13 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
 
       - name: Generate lockfile
-        working-directory: aplicacao-de-vendas/src
+        working-directory: aplicacao-de-vendas
         run: npm install --package-lock-only --ignore-scripts
 
       - name: Install deps (including private package)
-        working-directory: aplicacao-de-vendas/src
+        working-directory: aplicacao-de-vendas
         run: npm ci
 
       - name: Run a smoke test
-        working-directory: aplicacao-de-vendas/src
+        working-directory: aplicacao-de-vendas
         run: node -e "console.log('2+3 =', require('@wesleymlopes/calculadora')(2,3))"

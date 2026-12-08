@@ -10,6 +10,10 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
     steps:
       - uses: actions/checkout@v4
 
@@ -19,15 +23,13 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
 
       - name: Generate lockfile
-        working-directory: api-calculadora/src
+        working-directory: api-calculadora
         run: npm install --package-lock-only --ignore-scripts
 
       - name: Install and test
-        working-directory: api-calculadora/src
+        working-directory: api-calculadora
         run: npm ci && npm test || echo "No tests yet"
 
       - name: Publish to GitHub Packages
-        working-directory: api-calculadora/src
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: api-calculadora
         run: npm publish

@@ -1,4 +1,4 @@
-import soma from '@<USER_OR_ORG>/calculadora';
+import soma from '@wesleymlopes/calculadora';
 import express from 'express';
 
 const app = express();
