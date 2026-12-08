@@ -19,15 +19,15 @@ jobs:
           registry-url: 'https://npm.pkg.github.com'
 
       - name: Generate lockfile
-        working-directory: api-calculadora
+        working-directory: api-calculadora/src
         run: npm install --package-lock-only --ignore-scripts
 
       - name: Install and test
-        working-directory: api-calculadora
+        working-directory: api-calculadora/src
         run: npm ci && npm test || echo "No tests yet"
 
       - name: Publish to GitHub Packages
-        working-directory: api-calculadora
+        working-directory: api-calculadora/src
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm publish
