@@ -6,7 +6,7 @@ RUN npm config set //npm.pkg.github.com/:_authToken=$GH_PACKAGES_TOKEN \
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --only=production
+RUN npm install --only=production
 
 COPY . .
 EXPOSE 3000
